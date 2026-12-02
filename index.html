@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Полиця — обмін підручниками</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html">Полиця</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+      <nav class="nav" id="nav">
+        <a href="index.html" aria-current="page">Каталог</a>
+        <a href="#rules">Правила</a>
+        <a href="#request">Заявка</a>
+        <a href="about.html">Про задум</a>
+        <a href="resume.html">Резюме</a>
+        <button type="button" id="open-login">Увійти</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <h1>Підручник на семестр, без черги в бібліотеці</h1>
+        <p class="lead">Полиця — дошка гуртожитку №7 КПІ. Студент виставляє книгу, яку вже склав, інший бере її до сесії і повертає. Грошей між собою не передають.</p>
+        <p><a class="button" href="#request">Залишити заявку</a></p>
+      </div>
+      <div class="shelf">
+        <img src="img/shelf.svg" width="360" height="240" alt="Три книги на полиці: математика, мережі, бази даних">
+      </div>
+    </section>
+
+    <section class="section wrap" id="catalog">
+      <h2>Зараз на полиці</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Дискретна математика</h3>
+          <p>Бондаренко М. Ф. Стан: олівець на полях, всі сторінки на місці.</p>
+          <p class="meta">Власник: Ірина К. · кімната 412 · до 20 червня</p>
+        </article>
+        <article class="card">
+          <h3>Комп’ютерні мережі</h3>
+          <p>Таненбаум Е. Стан: чистий, закладка на розділі про IP.</p>
+          <p class="meta">Власник: Олег П. · кімната 307 · до 1 червня</p>
+        </article>
+        <article class="card">
+          <h3>Бази даних</h3>
+          <p>Коннолі Т. Стан: м’яка обкладинка, без виділень.</p>
+          <p class="meta">Власник: Марія С. · кімната 418 · до 15 червня</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <h2>Таблиця видачі</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Книга</th>
+            <th>Предмет</th>
+            <th>Стан</th>
+            <th>До якої дати</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Дискретна математика</td>
+            <td>ДМ</td>
+            <td>задовільний</td>
+            <td>20.06.2027</td>
+          </tr>
+          <tr>
+            <td>Комп’ютерні мережі</td>
+            <td>КМ</td>
+            <td>добрий</td>
+            <td>01.06.2027</td>
+          </tr>
+          <tr>
+            <td>Бази даних</td>
+            <td>БД</td>
+            <td>добрий</td>
+            <td>15.06.2027</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section wrap" id="rules">
+      <h2>Правила полиці</h2>
+      <ol>
+        <li>Береш книгу лише після того, як власник підтвердив заявку.</li>
+        <li>Не пишеш у чужій книзі і не вириваєш сторінки.</li>
+        <li>Повертаєш до дати в картці або домовляєшся про нову.</li>
+      </ol>
+      <ul>
+        <li>Обмін безкоштовний.</li>
+        <li>Одна людина тримає не більше двох книг одночасно.</li>
+        <li>Загубив книгу — купує таку саму і ставить на полицю.</li>
+      </ul>
+    </section>
+
+    <section class="section wrap" id="request">
+      <h2>Заявка на книгу</h2>
+      <form id="request-form">
+        <label>Ім’я
+          <input name="name" required autocomplete="name">
+        </label>
+        <label>Група
+          <input name="group" required value="ІО-44">
+        </label>
+        <label>Книга
+          <select name="book" required>
+            <option>Дискретна математика</option>
+            <option>Комп’ютерні мережі</option>
+            <option>Бази даних</option>
+          </select>
+        </label>
+        <label>До якої дати повернеш
+          <input name="until" type="date" required>
+        </label>
+        <label>Коментар
+          <textarea name="comment" rows="3"></textarea>
+        </label>
+        <button type="submit">Надіслати заявку</button>
+        <p class="note" id="request-note" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Волошин Роман Ігорович, ІО-44. <a href="about.html">Опис предметної галузі</a>.</p>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="login-dialog">
+    <form id="login-form" method="dialog">
+      <h2>Вхід</h2>
+      <label>Пошта
+        <input name="email" type="email" required placeholder="name@kpi.ua">
+      </label>
+      <label>Пароль
+        <input name="password" type="password" required minlength="6">
+      </label>
+      <button type="submit">Увійти</button>
+      <p class="note" id="login-note" role="status"></p>
+    </form>
+  </dialog>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

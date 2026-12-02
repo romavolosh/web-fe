@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JS-завдання — Волошин Роман</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Завдання з JavaScript</h1>
+    <p>Волошин Роман, ІО-44. Непарна колонка, варіант 1 у завданнях 7 і 9. Умови стоять коментарями у файлах <code>js/lesson-4.js</code> і <code>js/lesson-5.js</code>.</p>
+    <div class="tasks" id="lesson-4-buttons">
+      <button type="button" data-task="1">Завдання 1</button>
+      <button type="button" data-task="2">Завдання 2</button>
+      <button type="button" data-task="3">Завдання 3</button>
+      <button type="button" data-task="4">Завдання 4</button>
+      <button type="button" data-task="5">Завдання 5</button>
+      <button type="button" data-task="6">Завдання 6</button>
+      <button type="button" data-task="7">Завдання 7</button>
+      <button type="button" data-task="8">Завдання 8</button>
+      <button type="button" data-task="9">Завдання 9</button>
+      <button type="button" data-task="10">Завдання 10</button>
+    </div>
+    <pre id="console"></pre>
+
+    <h2>ЛР №5, колонка №1</h2>
+    <div class="tasks">
+      <button type="button" data-lesson5="o1">Об'єкт 1</button>
+      <button type="button" data-lesson5="o9">Об'єкт 9</button>
+      <button type="button" data-lesson5="m1">Методи 1</button>
+      <button type="button" data-lesson5="m8">Методи 8</button>
+      <button type="button" data-lesson5="a1">Масив 1</button>
+      <button type="button" data-lesson5="a7">Масив 7</button>
+      <button type="button" data-lesson5="d1">Деструктуризація 1</button>
+      <button type="button" data-lesson5="d5">Деструктуризація 5</button>
+      <button type="button" data-lesson5="d10">Деструктуризація 10</button>
+      <button type="button" data-lesson5="c1">Callback 1</button>
+      <button type="button" data-lesson5="c7">Callback 7</button>
+      <button type="button" data-lesson5="f1">Стрілочна 1</button>
+      <button type="button" data-lesson5="f10">Стрілочна 10</button>
+      <button type="button" data-lesson5="k1">Колбек 1</button>
+      <button type="button" data-lesson5="k9">Колбек 9</button>
+      <button type="button" data-lesson5="i1">forEach</button>
+      <button type="button" data-lesson5="i5">findIndex</button>
+      <button type="button" data-lesson5="i8">reduce</button>
+    </div>
+
+    <h2>Стрілочний колбек на полі введення</h2>
+    <p><input id="live-input" placeholder="Наберіть текст"> <span id="live-output"></span></p>
+
+    <h2>Завдання 9. Форма реєстрації</h2>
+    <form id="register-form">
+      <label>Ім’я *
+        <input name="name" required>
+      </label>
+      <label>Курс (ціле) *
+        <input name="course" required>
+      </label>
+      <label>Рейтинг (дійсне) *
+        <input name="rating" required>
+      </label>
+      <label>Дата народження (DD.MM.YYYY) *
+        <input name="birthday" required placeholder="02.12.2005">
+      </label>
+      <label>Пароль *
+        <input name="password" type="password" required>
+      </label>
+      <label>Пароль ще раз *
+        <input name="passwordRepeat" type="password" required>
+      </label>
+      <button type="submit">Перевірити</button>
+      <p class="errors" id="register-errors"></p>
+    </form>
+  </main>
+  <script src="js/lesson-4.js"></script>
+  <script src="js/lesson-5.js"></script>
+  <script>
+    const form = document.querySelector("#register-form");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const errors = validateRegistration(Object.fromEntries(data.entries()));
+      document.querySelector("#register-errors").textContent = errors.length
+        ? errors.join(". ")
+        : "Усі поля пройшли перевірку.";
+    });
+  </script>
+</body>
+</html>

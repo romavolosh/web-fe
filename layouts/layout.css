@@ -1,0 +1,110 @@
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  color: #1c1915;
+  background: #f3eee6;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin: 16px;
+}
+
+.fixed {
+  width: 960px;
+  margin: 0 auto;
+}
+
+.fluid {
+  width: 92%;
+  margin: 0 auto;
+}
+
+table.layout {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fffdf8;
+}
+
+table.layout td {
+  border: 1px solid #d7cec0;
+  vertical-align: top;
+  padding: 16px;
+}
+
+.side {
+  width: 220px;
+  background: #efe6d8;
+}
+
+.float-side {
+  float: left;
+  width: 220px;
+  background: #efe6d8;
+  padding: 16px;
+  margin-right: 16px;
+}
+
+.float-main {
+  overflow: hidden;
+  background: #fffdf8;
+  padding: 16px;
+}
+
+.float-side.fluid,
+.float-main.fluid {
+  width: auto;
+}
+
+.float-side.percent {
+  width: 28%;
+}
+
+.flex-page {
+  display: flex;
+  gap: 16px;
+  width: min(1080px, 94%);
+  margin: 0 auto 32px;
+}
+
+.flex-page aside {
+  flex: 0 0 240px;
+  background: #efe6d8;
+  padding: 16px;
+}
+
+.flex-page .grid {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.flex-page article {
+  flex: 1 1 180px;
+  background: #fffdf8;
+  border: 1px solid #ddd4c6;
+  padding: 12px;
+}
+
+@media (max-width: 700px) {
+  .fixed {
+    width: auto;
+  }
+
+  .side,
+  .float-side,
+  .float-side.percent {
+    width: auto;
+    float: none;
+    display: block;
+  }
+
+  .flex-page {
+    flex-direction: column;
+  }
+
+  .flex-page aside {
+    flex-basis: auto;
+  }
+}

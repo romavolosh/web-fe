@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Самостійна робота №1 — Волошин Роман</title>
+  <style>
+    body { font-family: Georgia, serif; margin: 0; background: #f3eee6; color: #1c1915; }
+    main { width: min(760px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 48px; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    td, th { border: 1px solid #1c1915; padding: 6px 8px; }
+    img { max-width: 160px; }
+    a { color: #8d3428; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Самостійна робота №1</h1>
+    <p>Волошин Роман Ігорович, ІО-44. Приклади зібрані в один документ, кожен підзаголовок — заголовок другого рівня.</p>
+
+    <h2>Що таке HTML</h2>
+    <p>HTML описує структуру сторінки тегами. Цей абзац є елементом <code>p</code> всередині <code>main</code>.</p>
+
+    <h2>Елементи й атрибути</h2>
+    <p title="Коротка підказка">У цього абзаца є атрибут title. Посилання нижче має атрибут href.</p>
+    <p><a href="#table">Перейти до таблиці</a></p>
+
+    <h2>Параграфи і посилання</h2>
+    <p>Звичайне посилання веде на <a href="https://w3schoolsua.github.io/html/html_intro.html">матеріал W3Schools українською</a>.</p>
+    <p>Посилання-закладка: <a href="#form">до форми</a>.</p>
+
+    <h2>Зображення</h2>
+    <img src="../img/shelf.svg" alt="Книги на полиці" width="160" height="106">
+    <p>Той самий малюнок стоїть фоном у блоці нижче.</p>
+    <div style="background: #fff url('../img/shelf.svg') right center / 120px no-repeat; min-height: 80px; padding: 12px;">
+      Текст поверх фонового зображення.
+    </div>
+
+    <h2 id="table">Таблиця</h2>
+    <table>
+      <tr>
+        <th colspan="2">Книга</th>
+        <th>Стан</th>
+      </tr>
+      <tr>
+        <td rowspan="2">Семестр</td>
+        <td>Дискретна математика</td>
+        <td>є</td>
+      </tr>
+      <tr>
+        <td>Бази даних</td>
+        <td>є</td>
+      </tr>
+    </table>
+
+    <h2>Списки</h2>
+    <ul>
+      <li>Маркований пункт</li>
+      <li>Ще один</li>
+    </ul>
+    <ol>
+      <li>Нумерований пункт</li>
+      <li>Наступний</li>
+    </ol>
+
+    <h2 id="form">Форма</h2>
+    <form>
+      <p><label>Ім’я <input name="name"></label></p>
+      <p><label>Група <input name="group" value="ІО-44"></label></p>
+      <p><button type="submit">Надіслати</button></p>
+    </form>
+  </main>
+</body>
+</html>
